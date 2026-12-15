@@ -1,10 +1,13 @@
 # -*- mode: Dockerfile;-*-
-FROM centos
+FROM quay.io/centos/centos:stream9
 LABEL maintainer="kabir@kwatra.me"
 ENV WARP_PROXY_PORT=40001
 
-RUN rpm -ivh http://pkg.cloudflareclient.com/cloudflare-release-el8.rpm
-RUN dnf install -y         \
+RUN curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo \
+      --output /etc/yum.repos.d/cloudflare-warp.repo \
+  && dnf install -y        \
+    epel-release           \
+  && dnf install -y        \
     cloudflare-warp        \
     socat                  \
   && dnf clean all         \
